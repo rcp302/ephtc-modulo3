@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EPHTC · Módulo 3 · Vía Aérea y Drenaje Pleural · RCP302</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red:      #C0392B; --red-mid: #E74C3C; --red-lt: #FDF0EF;
+  --amber:    #D35400; --amber-lt: #FEF5EC;
+  --green:    #1A6B3A; --green-lt: #EBF7EF;
+  --blue:     #1A3A5C; --blue-mid: #2471A3; --blue-lt: #EBF4FB;
+  --teal:     #0E6655; --teal-lt: #E8F8F5;
+  --purple:   #6C3483; --purple-lt: #F5EEF8;
+  --dark:     #111820; --mid: #2C3E50;
+  --gray1:    #F4F6F8; --gray2: #E0E5EA; --gray3: #8899A6;
+  --white:    #FFFFFF;
+  --fh: 'Bebas Neue', sans-serif;
+  --fb: 'DM Sans', sans-serif;
+  --fm: 'JetBrains Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--fb); background: #EAECF0; color: var(--dark); }
+
+.hero { background: var(--dark); padding: 3rem 2rem 2.5rem; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(-55deg, transparent 0, transparent 18px, rgba(192,57,43,.06) 18px, rgba(192,57,43,.06) 19px); }
+.hero::after { content: 'AIRWAY'; position: absolute; right: -20px; top: 50%; transform: translateY(-50%); font-family: var(--fh); font-size: 10rem; line-height: 1; color: rgba(255,255,255,.03); pointer-events: none; user-select: none; }
+.hero-inner { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; }
+.hero-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 1.2rem; flex-wrap: wrap; }
+.hero-tag { display: inline-flex; align-items: center; gap: 8px; background: var(--red); color: var(--white); font-family: var(--fm); font-size: 11px; letter-spacing: .08em; padding: 5px 14px; border-radius: 3px; }
+.hero-co { font-family: var(--fm); font-size: 11px; color: var(--gray3); letter-spacing: .06em; padding: 5px 14px; border: 1px solid rgba(255,255,255,.1); border-radius: 3px; }
+.hero h1 { font-family: var(--fh); font-size: clamp(2.4rem,5.5vw,4.2rem); line-height: .95; color: var(--white); letter-spacing: .02em; margin-bottom: .5rem; }
+.hero h1 em { color: var(--red-mid); font-style: normal; }
+.hero-sub { font-size: .93rem; color: var(--gray3); max-width: 520px; line-height: 1.65; margin-bottom: 1.8rem; }
+.hero-meta { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+.hm { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--gray3); font-family: var(--fm); }
+.hm strong { color: var(--white); }
+
+.nav-wrap { background: var(--white); border-bottom: 1px solid var(--gray2); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.nav { max-width: 880px; margin: 0 auto; display: flex; gap: 2px; overflow-x: auto; padding: .5rem 1rem; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nb { flex-shrink: 0; padding: 7px 16px; border-radius: 20px; border: none; background: none; font-family: var(--fb); font-size: 12.5px; font-weight: 500; color: var(--gray3); cursor: pointer; transition: all .2s; white-space: nowrap; }
+.nb:hover { background: var(--gray1); color: var(--dark); }
+.nb.active { background: var(--red); color: var(--white); }
+
+.main { max-width: 880px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+.section { display: none; }
+.section.active { display: block; animation: fadeUp .3s ease both; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+.sec-tag { display: inline-block; font-family: var(--fm); font-size: 10px; letter-spacing: .08em; padding: 3px 10px; border-radius: 3px; background: var(--dark); color: var(--white); margin-bottom: 1rem; }
+.block-title { display: flex; align-items: center; gap: 14px; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid var(--gray2); }
+.block-num { font-family: var(--fh); font-size: 3.2rem; line-height: 1; color: var(--gray2); }
+.block-title-text h2 { font-family: var(--fh); font-size: 2rem; letter-spacing: .03em; color: var(--dark); line-height: 1; }
+.block-title-text p { font-size: 13px; color: var(--gray3); margin-top: 3px; }
+.lead { font-size: 14.5px; line-height: 1.75; color: var(--mid); border-left: 3px solid var(--red); padding-left: 1rem; margin-bottom: 1.8rem; }
+.body-text { font-size: 13.5px; line-height: 1.75; color: var(--mid); margin-bottom: 1.1rem; }
+.sub-head { font-family: var(--fh); font-size: 1.25rem; letter-spacing: .04em; color: var(--dark); margin: 1.6rem 0 .8rem; display: flex; align-items: center; gap: 10px; }
+.sub-head::after { content: ''; flex: 1; height: 1px; background: var(--gray2); }
+
+.cards { display: grid; gap: 12px; margin-bottom: 1.4rem; }
+.c2 { grid-template-columns: 1fr 1fr; }
+.c3 { grid-template-columns: repeat(3,1fr); }
+.c4 { grid-template-columns: repeat(4,1fr); }
+@media(max-width:600px){ .c2,.c3,.c4 { grid-template-columns: 1fr; } }
+.card { background: var(--white); border-radius: 10px; border: 1px solid var(--gray2); padding: 1.1rem 1.2rem; transition: box-shadow .2s, transform .2s; }
+.card:hover { box-shadow: 0 4px 14px rgba(0,0,0,.07); transform: translateY(-2px); }
+.card-icon { font-size: 1.4rem; margin-bottom: .5rem; }
+.card h3 { font-size: 13.5px; font-weight: 600; margin-bottom: .35rem; }
+.card p { font-size: 12.5px; line-height: 1.55; color: var(--gray3); }
+.card.ar { border-top: 3px solid var(--red); }
+.card.aa { border-top: 3px solid var(--amber); }
+.card.ag { border-top: 3px solid var(--green); }
+.card.ab { border-top: 3px solid var(--blue-mid); }
+.card.ap { border-top: 3px solid var(--purple); }
+.card.at { border-top: 3px solid var(--teal); }
+
+.alert { border-radius: 8px; padding: 1rem 1.2rem; margin-bottom: 1.2rem; font-size: 13.5px; line-height: 1.6; border-left: 4px solid; }
+.a-red { background: var(--red-lt);    border-color: var(--red);      color: #7B241C; }
+.a-amb { background: var(--amber-lt);  border-color: var(--amber);    color: #784212; }
+.a-grn { background: var(--green-lt);  border-color: var(--green);    color: #145A32; }
+.a-blu { background: var(--blue-lt);   border-color: var(--blue-mid); color: #1A5276; }
+.a-pur { background: var(--purple-lt); border-color: var(--purple);   color: #4A235A; }
+.a-tel { background: var(--teal-lt);   border-color: var(--teal);     color: #0E6655; }
+
+.kp { list-style: none; margin-bottom: 1.4rem; }
+.kp li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--gray2); font-size: 13.5px; line-height: 1.55; color: var(--mid); }
+.kp li:last-child { border-bottom: none; }
+.kp-dot { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; margin-top: 1px; color: var(--white); }
+
+.tbl { width: 100%; border-collapse: collapse; margin-bottom: 1.4rem; font-size: 13px; }
+.tbl thead th { background: var(--dark); color: var(--white); padding: 8px 12px; text-align: left; font-weight: 600; font-size: 12px; }
+.tbl tbody tr:nth-child(even) { background: var(--gray1); }
+.tbl tbody td { padding: 8px 12px; border-bottom: 1px solid var(--gray2); line-height: 1.5; vertical-align: top; }
+.tbl tbody tr:last-child td { border-bottom: none; }
+.tag { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 3px; font-weight: 600; font-family: var(--fm); }
+.t-red { background: var(--red-lt); color: var(--red); }
+.t-grn { background: var(--green-lt); color: var(--green); }
+.t-amb { background: var(--amber-lt); color: var(--amber); }
+.t-blu { background: var(--blue-lt); color: var(--blue-mid); }
+
+/* Algorithm flowchart */
+.algo { display: flex; flex-direction: column; align-items: center; gap: 0; margin-bottom: 1.8rem; }
+.algo-box { width: 100%; max-width: 520px; border-radius: 8px; padding: .8rem 1.2rem; text-align: center; font-size: 13px; font-weight: 500; position: relative; }
+.algo-arrow { font-size: 20px; color: var(--gray3); margin: 2px 0; line-height: 1; }
+.algo-diamond { width: 100%; max-width: 520px; background: var(--amber-lt); border: 2px solid var(--amber); border-radius: 8px; padding: .8rem 1.2rem; text-align: center; font-size: 13px; font-weight: 600; color: var(--amber); }
+.algo-row { display: flex; gap: 12px; width: 100%; max-width: 520px; }
+.algo-row .algo-box { flex: 1; }
+
+/* Steps numbered */
+.step-num-card { display: flex; gap: 14px; align-items: flex-start; background: var(--white); border: 1px solid var(--gray2); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 10px; }
+.step-circle { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: var(--white); flex-shrink: 0; }
+.step-content h4 { font-size: 13.5px; font-weight: 600; margin-bottom: 3px; }
+.step-content p { font-size: 13px; color: var(--gray3); line-height: 1.55; }
+
+/* Quiz */
+.quiz-card { background: var(--white); border: 1px solid var(--gray2); border-radius: 10px; padding: 1.3rem; margin-bottom: 10px; }
+.quiz-q { font-size: 14px; font-weight: 600; margin-bottom: 1rem; }
+.quiz-opts { display: flex; flex-direction: column; gap: 7px; }
+.quiz-opt { padding: 9px 14px; border-radius: 6px; border: 1.5px solid var(--gray2); background: var(--gray1); cursor: pointer; font-size: 13px; transition: all .15s; text-align: left; }
+.quiz-opt:hover:not(.disabled) { border-color: var(--blue-mid); background: var(--blue-lt); }
+.quiz-opt.correct { border-color: var(--green); background: var(--green-lt); color: var(--green); font-weight: 500; }
+.quiz-opt.wrong   { border-color: var(--red);   background: var(--red-lt);   color: var(--red); }
+.quiz-opt.disabled { cursor: default; }
+.quiz-fb { margin-top: .8rem; padding: .7rem 1rem; border-radius: 6px; font-size: 13px; line-height: 1.55; display: none; }
+.quiz-fb.show { display: block; }
+.quiz-score { background: var(--dark); color: var(--white); border-radius: 10px; padding: 1.2rem 1.5rem; text-align: center; display: none; margin-top: 1rem; }
+.quiz-score .sv { font-family: var(--fh); font-size: 3rem; color: var(--red-mid); }
+.btn-quiz { margin-top: 1rem; padding: 9px 20px; border-radius: 6px; border: none; background: var(--red); color: var(--white); font-family: var(--fb); font-size: 13px; font-weight: 500; cursor: pointer; }
+.btn-quiz.sec { background: var(--gray1); color: var(--dark); border: 1px solid var(--gray2); }
+
+.doc-footer { max-width: 880px; margin: 0 auto; padding: .8rem 1.5rem 2rem; font-size: 11px; color: var(--gray3); border-top: 1px solid var(--gray2); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-brand">
+      <div class="hero-tag">EPHTC · MÓDULO 3</div>
+      <div class="hero-co">RCP302 FORMACIÓN EN EMERGENCIAS</div>
+      <div class="hero-co" style="border-color:rgba(231,76,60,.4);color:#E88080;">IPMI OFFICIAL COURSE</div>
+    </div>
+    <h1>Vía Aérea Difícil<br>y <em>Drenaje Pleural</em><br>Prehospitalario</h1>
+    <p class="hero-sub">Manejo completo de la vía aérea en trauma — desde OPA hasta cricotirotomía. Todas las técnicas de drenaje pleural. PCR traumática con algoritmo completo.</p>
+    <div class="hero-meta">
+      <div class="hm">💨 <strong>Vía aérea completa</strong></div>
+      <div class="hm">🫁 <strong>4 técnicas de drenaje</strong></div>
+      <div class="hm">🚨 <strong>PCR traumática</strong></div>
+      <div class="hm">✅ <strong>Autoevaluación</strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="nav-wrap">
+  <nav class="nav" role="tablist">
+    <button class="nb active" onclick="show(0)">💨 Vía aérea básica</button>
+    <button class="nb" onclick="show(1)">🔵 Supraglóticos</button>
+    <button class="nb" onclick="show(2)">🔴 IOT y cricotirotomía</button>
+    <button class="nb" onclick="show(3)">📊 Algoritmo VA difícil</button>
+    <button class="nb" onclick="show(4)">🩺 Drenaje pleural NT</button>
+    <button class="nb" onclick="show(5)">✂️ Toracostomía abierta</button>
+    <button class="nb" onclick="show(6)">🔧 Sello torácico</button>
+    <button class="nb" onclick="show(7)">🚨 PCR traumática</button>
+    <button class="nb" onclick="show(8)">✅ Autoevaluación</button>
+  </nav>
+</div>
+
+<main class="main">
+
+<!-- ══ 0 · VÍA AÉREA BÁSICA ══ -->
+<div class="section active" id="sec-0">
+  <span class="sec-tag">MÓDULO 3 · VÍA AÉREA BÁSICA</span>
+  <div class="block-title">
+    <div class="block-num">3A</div>
+    <div class="block-title-text">
+      <h2>Manejo Básico de Vía Aérea</h2>
+      <p>Maniobras manuales y dispositivos simples en trauma</p>
+    </div>
+  </div>
+
+  <p class="lead">El manejo de la vía aérea en trauma parte siempre de lo más simple hacia lo más complejo. Las maniobras manuales y los dispositivos básicos resuelven la mayoría de las obstrucciones y preparan el terreno para las técnicas avanzadas cuando son necesarias.</p>
+
+  <div class="alert a-amb">
+    <strong>🦴 Control cervical siempre:</strong> en cualquier maniobra de vía aérea en trauma, la columna cervical se mantiene en posición neutra con control manual por un segundo operador. El collarín no inmoviliza la columna — reduce el rango de movimiento pero no sustituye el control manual durante los procedimientos.
+  </div>
+
+  <div class="sub-head">Maniobras manuales de apertura</div>
+  <div class="cards c2">
+    <div class="card aa">
+      <div class="card-icon">🤲</div>
+      <h3>Tracción mandibular — Trauma</h3>
+      <p>Primera maniobra en el paciente traumatizado. Los pulgares sobre los arcos cigomáticos, los índices bajo el ángulo mandibular, tracción hacia arriba y adelante sin extender el cuello. Mantiene el eje cervical neutro.</p>
+    </div>
+    <div class="card aa">
+      <div class="card-icon">👆</div>
+      <h3>Elevación del mentón — No trauma</h3>
+      <p>Solo cuando se ha descartado lesión cervical. Extensión de la cabeza con una mano en la frente y elevación del mentón con dos dedos. Contraindicada en trauma hasta descarte de lesión C-spine.</p>
+    </div>
+  </div>
+
+  <div style="background:var(--purple-lt);border:1px solid var(--purple);border-left:4px solid var(--purple);border-radius:8px;padding:1rem 1.2rem;margin-bottom:1.4rem">
+    <p style="font-family:var(--fm);font-size:10px;letter-spacing:.06em;color:var(--purple);margin-bottom:6px">📋 NOTA DE ACTUALIZACIÓN · ERC/AHA BLS GUIDELINES 2021–2025</p>
+    <p style="font-size:13.5px;line-height:1.7;color:#4A235A">
+      Las guías actualizadas de BLS establecen una <strong>jerarquía de prioridad</strong> que modifica la posición clásica del trauma respecto a la elevación del mentón:
+    </p>
+    <ol style="margin:8px 0 0 16px;font-size:13px;line-height:1.8;color:#4A235A">
+      <li><strong>Primera opción siempre:</strong> tracción mandibular con control cervical manual neutro.</li>
+      <li><strong>Si la tracción mandibular no abre la vía aérea</strong> o no puede realizarse correctamente → usar la <strong>elevación del mentón aunque haya sospecha de lesión cervical</strong>.</li>
+    </ol>
+    <p style="font-size:13px;line-height:1.65;color:#4A235A;margin-top:8px">
+      El fundamento es el principio de beneficio-riesgo: el riesgo de muerte por obstrucción de vía aérea no resuelta (hipoxia cerebral irreversible en 4-5 min) supera al riesgo de agravar una lesión medular con una maniobra realizada con mínimo movimiento cervical. <strong>Una vía aérea obstruida mata antes que una lesión medular no agravada.</strong>
+    </p>
+    <p style="font-size:12px;color:var(--purple);margin-top:8px;font-style:italic">
+      Este punto se desarrollará y debatirá en la sesión presencial con el equipo docente.
+    </p>
+  </div>
+
+  <div class="sub-head">Cánula orofaríngea (OPA / Guedel)</div>
+  <ul class="kp">
+    <li><div class="kp-dot" style="background:var(--amber)">✓</div><div><strong>Indicación:</strong> paciente inconsciente sin reflejo nauseoso (GCS ≤ 8 aproximadamente). Impide que la lengua caída obstruya la hipofaringe.</div></li>
+    <li><div class="kp-dot" style="background:var(--amber)">📏</div><div><strong>Talla:</strong> distancia desde el centro de los labios hasta el lóbulo de la oreja. Tallas adulto: 80-100 mm (nº 3, 4, 5). Una talla incorrecta es peor que no ponerla.</div></li>
+    <li><div class="kp-dot" style="background:var(--amber)">↩️</div><div><strong>Técnica:</strong> inserción en adultos con la curvatura invertida (hacia el paladar) y rotación de 180° al llegar a la hipofaringe. En niños: insertar directamente con la curvatura hacia abajo usando depresor lingual.</div></li>
+    <li><div class="kp-dot" style="background:var(--red)">✗</div><div><strong>Contraindicación:</strong> paciente consciente o semiconsciente con reflejo nauseoso — provoca vómito y laringoespasmo. Fractura de base de cráneo (relativa).</div></li>
+  </ul>
+
+  <div class="sub-head">Cánula nasofaríngea (NPA)</div>
+  <ul class="kp">
+    <li><div class="kp-dot" style="background:var(--blue-mid)">✓</div><div><strong>Indicación:</strong> paciente con reflejo nauseoso conservado, trismus, traumatismo oral. Mejor tolerada que la OPA en seminconsciencia.</div></li>
+    <li><div class="kp-dot" style="background:var(--blue-mid)">📏</div><div><strong>Talla:</strong> diámetro interno 6-7 mm en adultos. Longitud: distancia de la nariz al lóbulo de la oreja. Lubricar antes de insertar.</div></li>
+    <li><div class="kp-dot" style="background:var(--blue-mid)">➡️</div><div><strong>Técnica:</strong> insertar en la narina derecha con el bisel hacia el tabique nasal, dirección perpendicular a la cara (no hacia arriba). Si hay resistencia, probar la narina izquierda.</div></li>
+    <li><div class="kp-dot" style="background:var(--red)">✗</div><div><strong>Contraindicación relativa:</strong> sospecha de fractura de base de cráneo (riesgo teórico de penetración intracraneal). En la práctica HEMS se utiliza con precaución cuando la vía aérea lo requiere.</div></li>
+  </ul>
+
+  <div class="sub-head">Oxigenoterapia y ventilación con mascarilla</div>
+  <div class="cards c3">
+    <div class="card ab"><div class="card-icon">😷</div><h3>Mascarilla facial simple</h3><p>FiO2 ≈ 35-50% con flujo de 5-10 l/min. Adecuada para el paciente que ventila espontáneamente y no requiere soporte ventilatorio.</p></div>
+    <div class="card ab"><div class="card-icon">🎭</div><h3>Mascarilla con reservorio</h3><p>FiO2 ≈ 85-100% con flujo ≥ 12 l/min. De elección en el politraumatizado grave. La bolsa reservorio debe estar inflada antes de colocar.</p></div>
+    <div class="card ab"><div class="card-icon">🫁</div><h3>Ventilación con bolsa-mascarilla (BVM)</h3><p>Sello hermético con técnica C-E. Volumen tidal: 6-8 ml/kg. Frecuencia: 10-12 rpm adulto. Evitar hiperventilación (vasocontricción cerebral y gástrica).</p></div>
+  </div>
+</div>
+
+<!-- ══ 1 · SUPRAGLÓTICOS ══ -->
+<div class="section" id="sec-1">
+  <span class="sec-tag">MÓDULO 3 · DISPOSITIVOS SUPRAGLÓTICOS</span>
+  <div class="block-title">
+    <div class="block-num">3B</div>
+    <div class="block-title-text">
+      <h2>Dispositivos Supraglóticos</h2>
+      <p>iGel, LMA, King LT — vía aérea intermedia en trauma</p>
+    </div>
+  </div>
+
+  <p class="lead">Los dispositivos supraglóticos (SGA) proporcionan una vía aérea segura sin necesidad de laringoscopia directa. Son la alternativa de primera línea cuando la IOT no está disponible o ha fracasado, y el estándar en muchos sistemas EMS para el paciente en PCR.</p>
+
+  <div class="sub-head">Comparativa de los principales SGA</div>
+  <table class="tbl">
+    <thead><tr><th>Dispositivo</th><th>Ventaja principal</th><th>Limitación</th><th>Indicación preferente</th></tr></thead>
+    <tbody>
+      <tr><td><strong>iGel</strong></td><td>Sin manguito — inserción rápida, sin necesidad de inflar</td><td>No protege completamente de la aspiración</td><td>PCR, VA difícil, primer escalón tras fallo de BVM</td></tr>
+      <tr><td><strong>LMA Fastrach</strong></td><td>Permite paso de TET a su través (intubación a ciegas)</td><td>Más voluminosa, requiere práctica</td><td>Vía aérea difícil anticipada, escalón hacia IOT</td></tr>
+      <tr><td><strong>King LT</strong></td><td>Doble balón — mayor protección frente a aspiración</td><td>Requiere manómetro, puede obstruir esófago</td><td>SEM básico, trauma con riesgo de aspiración</td></tr>
+      <tr><td><strong>Combitube</strong></td><td>Inserción a ciegas, funciona en esófago y tráquea</td><td>En desuso — complicaciones, difícil extracción</td><td>Recurso de último nivel histórico</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sub-head">Técnica de inserción del iGel — paso a paso</div>
+  <div class="step-num-card"><div class="step-circle" style="background:var(--blue-mid)">1</div><div class="step-content"><h4>Selección de talla</h4><p>Talla 3 (30-60 kg) · Talla 4 (50-90 kg) · Talla 5 (&gt;90 kg). En duda, elegir la talla mayor.</p></div></div>
+  <div class="step-num-card"><div class="step-circle" style="background:var(--blue-mid)">2</div><div class="step-content"><h4>Lubricación</h4><p>Aplicar lubricante hidrosoluble en la cara posterior de la punta y el manguito. No usar vaselina — daña el material del iGel.</p></div></div>
+  <div class="step-num-card"><div class="step-circle" style="background:var(--blue-mid)">3</div><div class="step-content"><h4>Posición e inserción</h4><p>Abrir la boca, introducir el iGel con la punta hacia el paladar duro y deslizar suavemente hasta notar resistencia. El manguito asienta en la hipofaringe sin necesidad de inflar.</p></div></div>
+  <div class="step-num-card"><div class="step-circle" style="background:var(--blue-mid)">4</div><div class="step-content"><h4>Confirmación</h4><p>Ventilar con BVM y confirmar: elevación torácica simétrica, capnografía (ETCO2 ≥ 20 mmHg), ausencia de epigastrio elevado. Fijar con venda o esparadrapo.</p></div></div>
+
+  <div class="alert a-blu">
+    <strong>💡 SGA en PCR traumática:</strong> en la parada cardiaca traumática, el iGel es el dispositivo de primera línea para asegurar la vía aérea mientras se realiza la toracostomía bilateral. Permite ventilar con presión positiva sin interrumpir las compresiones.
+  </div>
+</div>
+
+<!-- ══ 2 · IOT Y CRICOTIROTOMÍA ══ -->
+<div class="section" id="sec-2">
+  <span class="sec-tag">MÓDULO 3 · IOT Y CRICOTIROTOMÍA</span>
+  <div class="block-title">
+    <div class="block-num">3C</div>
+    <div class="block-title-text">
+      <h2>IOT y Cricotirotomía</h2>
+      <p>Intubación orotraqueal con ISR y vía aérea de rescate</p>
+    </div>
+  </div>
+
+  <p class="lead">La intubación orotraqueal con secuencia rápida (ISR) es el estándar de manejo avanzado de vía aérea en el paciente traumatizado. La cricotirotomía es la técnica de rescate cuando todo lo anterior ha fallado y el paciente no puede ser oxigenado ni ventilado.</p>
+
+  <div class="sub-head">Intubación orotraqueal con ISR — Fármacos</div>
+  <table class="tbl">
+    <thead><tr><th>Fase</th><th>Fármaco</th><th>Dosis</th><th>Objetivo</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Premedicación</strong></td><td>Atropina (si FC &lt;60 o pediátrico)</td><td>0,02 mg/kg IV (mín 0,1 mg)</td><td>Prevenir bradicardia vagal por laringoscopia</td></tr>
+      <tr><td><strong>Hipnosis</strong></td><td>Ketamina</td><td>1-2 mg/kg IV</td><td>Inducción rápida, mantiene reflejos hemodinámicos — de elección en trauma</td></tr>
+      <tr><td><strong>Hipnosis alternativa</strong></td><td>Etomidato</td><td>0,3 mg/kg IV</td><td>Estabilidad hemodinámica, menor efecto analgésico</td></tr>
+      <tr><td><strong>Relajante</strong></td><td>Succinilcolina</td><td>1,5 mg/kg IV</td><td>Fasciculante, acción ultra-rápida (60 s), duración 10 min</td></tr>
+      <tr><td><strong>Relajante alt.</strong></td><td>Rocuronio</td><td>1,2 mg/kg IV</td><td>No despolarizante, reversible con sugammadex (16 mg/kg)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sub-head">ISR — Secuencia de los 7 pasos (SOAPME + intubación)</div>
+  <div class="step-num-card"><div class="step-circle" style="background:var(--red)">S</div><div class="step-content"><h4>Suction — Aspiración</h4><p>Aspirador preparado y funcionando. Posición de Trendelenburg si hay riesgo de aspiración.</p></div></div>
+  <div class="step-num-card"><div class="step-circle" style="background:var(--red)">O</div><div class="step-content"><h4>Oxygen — Preoxigenación</h4><p>Mascarilla con reservorio al 100% durante 3-5 min. Objetivo SpO2 &gt; 95% antes de inducir. En trauma urgente: al menos 30-60 segundos.</p></div></div>
+  <div class="step-num-card"><div class="step-circle" style="background:var(--red)">A</div><div class="step-content"><h4>Airway assessment — Evaluación VA difícil</h4><p>LEMONS: Look, Evaluate 3-3-2, Mallampati, Obstruction, Neck. Si predice dificultad: preparar plan B (SGA) antes de inducir.</p></div></div>
+  <div class="step-num-card"><div class="step-circle" style="background:var(--red)">P</div><div class="step-content"><h4>Position — Posición</h4><p>Decúbito supino con control cervical manual neutro. Evitar flexión-extensión del cuello en trauma. Laringoscopia directa con tracción mandibular si es posible.</p></div></div>
+  <div class="step-num-card"><div class="step-circle" style="background:var(--red)">M</div><div class="step-content"><h4>Monitoring — Monitorización</h4><p>SpO2, ETCO2, ECG, TAS antes y durante la intubación. Desfibrilador preparado.</p></div></div>
+  <div class="step-num-card"><div class="step-circle" style="background:var(--red)">E</div><div class="step-content"><h4>Equipment — Material</h4><p>TET 7.5-8.0 mm adulto (7.0 si vía aérea difícil), laringoscopio comprobado, guía metálica, jeringa 10 ml, fijador. Material de rescate visible y accesible.</p></div></div>
+  <div class="step-num-card"><div class="step-circle" style="background:var(--red)">↓</div><div class="step-content"><h4>Drugs + Intubación</h4><p>Administrar hipnótico → relajante → laringoscopia a los 60 s → visión de glotis → paso del TET → inflar balón → confirmar ETCO2 + auscultación + RX en hospital → fijar TET a 22-23 cm en comisura labial.</p></div></div>
+
+  <div class="sub-head">Confirmación de la intubación — Obligatoria y documentada</div>
+  <div class="cards c3">
+    <div class="card ar"><div class="card-icon">📊</div><h3>Capnografía continua (ETCO2)</h3><p>Estándar de oro. ETCO2 ≥ 20 mmHg con curva regular = TET en tráquea. En PCR el valor puede ser bajo pero debe observarse la onda. Ausencia de onda = intubación esofágica.</p></div>
+    <div class="card ar"><div class="card-icon">🩺</div><h3>Auscultación</h3><p>MV bilateral simétrico en axilas medias. Ausencia de ruidos gástricos al ventilar. Cuidado: en trauma con hemotórax o neumotórax, la asimetría puede ser previa a la intubación.</p></div>
+    <div class="card ar"><div class="card-icon">👀</div><h3>Visión directa</h3><p>Ver el TET pasar entre las cuerdas vocales. Condensación en el tubo con cada ventilación. Profundidad: dientes a 22-23 cm en adulto. Documentar en el registro prehospitalario.</p></div>
+  </div>
+
+  <div class="sub-head">Cricotirotomía — "No puedo intubar, no puedo oxigenar" (CICO)</div>
+  <div class="alert a-red">
+    <strong>🚨 CICO — Cannot Intubate, Cannot Oxygenate:</strong> situación de máxima urgencia. El paciente muere si no se establece una vía aérea quirúrgica en los próximos minutos. No hay tiempo para más intentos de IOT o SGA.
+  </div>
+
+  <div class="cards c2">
+    <div class="card ar">
+      <div class="card-icon">✂️</div>
+      <h3>Cricotirotomía quirúrgica — Técnica estándar HEMS</h3>
+      <p><strong>1.</strong> Localizar membrana cricotiroidea (entre cartílago tiroides y cricoides).<br>
+      <strong>2.</strong> Incisión transversal de 1,5-2 cm con bisturí.<br>
+      <strong>3.</strong> Introducir el dedo para identificar la abertura y dilatar.<br>
+      <strong>4.</strong> Introducir cánula de traqueostomía 6-7 mm o TET 6.0 mm.<br>
+      <strong>5.</strong> Inflar balón, ventilar, confirmar ETCO2, fijar.</p>
+    </div>
+    <div class="card aa">
+      <div class="card-icon">🪡</div>
+      <h3>Cricotirotomía con aguja (jet ventilation)</h3>
+      <p>Alternativa temporal de 30-45 minutos máximo. Angiocatéter 14G a través de la membrana cricotiroidea, dirección caudal 45°. Conectar a fuente de O2 a alta presión. Solo mantiene oxigenación, no elimina CO2. Puente hacia la técnica quirúrgica.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 3 · ALGORITMO VA DIFÍCIL ══ -->
+<div class="section" id="sec-3">
+  <span class="sec-tag">MÓDULO 3 · ALGORITMO</span>
+  <div class="block-title">
+    <div class="block-num">3D</div>
+    <div class="block-title-text">
+      <h2>Algoritmo de Vía Aérea Difícil en Trauma</h2>
+      <p>Decisión estructurada en el entorno prehospitalario</p>
+    </div>
+  </div>
+
+  <p class="lead">El algoritmo de vía aérea difícil prehospitalaria es diferente al hospitalario: no hay anestesiólogo de apoyo, el material es limitado, el entorno es hostil y el tiempo es crítico. La clave es anticipar, tener el plan B preparado antes de inducir y no perseverar en lo que no funciona.</p>
+
+  <div class="sub-head">Algoritmo paso a paso</div>
+  <div class="algo">
+    <div class="algo-box" style="background:var(--dark);color:var(--white);">Paciente con necesidad de manejo de vía aérea en trauma</div>
+    <div class="algo-arrow">↓</div>
+    <div class="algo-diamond">¿Vía aérea permeable con maniobras básicas?</div>
+    <div class="algo-arrow">↓ NO</div>
+    <div class="algo-box" style="background:var(--amber-lt);border:1.5px solid var(--amber);color:var(--amber);">OPA / NPA + BVM con O2 al 100%</div>
+    <div class="algo-arrow">↓</div>
+    <div class="algo-diamond">¿Ventilación adecuada con BVM?</div>
+    <div class="algo-arrow">↓ NO o insuficiente</div>
+    <div class="algo-box" style="background:var(--blue-lt);border:1.5px solid var(--blue-mid);color:var(--blue-mid);">Dispositivo supraglótico (iGel / LMA Fastrach)</div>
+    <div class="algo-arrow">↓</div>
+    <div class="algo-diamond">¿Oxigenación aceptable (SpO2 ≥ 90%)?</div>
+    <div class="algo-arrow">↓ SÍ — Estable para traslado</div>
+    <div class="algo-box" style="background:var(--green-lt);border:1.5px solid var(--green);color:var(--green);">Continuar con SGA + traslado urgente</div>
+    <div class="algo-arrow">↑ NO</div>
+    <div class="algo-box" style="background:var(--blue-lt);border:1.5px solid var(--blue-mid);color:var(--blue-mid);">IOT con ISR (si equipo entrenado y condiciones) — máx. 2 intentos</div>
+    <div class="algo-arrow">↓ CICO</div>
+    <div class="algo-box" style="background:var(--red-lt);border:2px solid var(--red);color:var(--red);font-weight:600;">🚨 CRICOTIROTOMÍA QUIRÚRGICA — No hay más escalones</div>
+  </div>
+
+  <div class="sub-head">Predictores de vía aérea difícil — LEMONS</div>
+  <table class="tbl">
+    <thead><tr><th>Letra</th><th>Factor</th><th>Cómo evaluarlo en campo</th></tr></thead>
+    <tbody>
+      <tr><td><strong>L</strong></td><td>Look externally</td><td>Obesidad mórbida, trauma facial, cuello corto, apertura oral limitada, barba densa</td></tr>
+      <tr><td><strong>E</strong></td><td>Evaluate 3-3-2</td><td>Apertura oral ≥ 3 dedos · Distancia mento-hioides ≥ 3 dedos · Distancia tiroides-mentón ≥ 2 dedos</td></tr>
+      <tr><td><strong>M</strong></td><td>Mallampati</td><td>Difícil de evaluar en campo — valorar apertura oral y visibilidad de úvula si coopera</td></tr>
+      <tr><td><strong>O</strong></td><td>Obstruction</td><td>Epiglotitis, hematoma, cuerpo extraño, trauma laríngeo, quemadura inhalatoria</td></tr>
+      <tr><td><strong>N</strong></td><td>Neck mobility</td><td>Collarín, artritis cervical, trauma C-spine — movilidad reducida dificulta la laringoscopia</td></tr>
+      <tr><td><strong>S</strong></td><td>Saturation</td><td>SpO2 basal &lt; 93% = menor margen de seguridad para el apnea time</td></tr>
+    </tbody>
+  </table>
+
+  <div class="alert a-blu">
+    <strong>💡 Regla de los 2 intentos:</strong> en el entorno prehospitalario, no más de 2 intentos de IOT. Si el segundo intento falla, cambiar de dispositivo inmediatamente — no perseverar. Cada intento fallido traumatiza la vía aérea, produce edema y hace los siguientes intentos más difíciles.
+  </div>
+</div>
+
+<!-- ══ 4 · DRENAJE NT ══ -->
+<div class="section" id="sec-4">
+  <span class="sec-tag">MÓDULO 3 · TORACOSTOMÍA CON AGUJA</span>
+  <div class="block-title">
+    <div class="block-num">3E</div>
+    <div class="block-title-text">
+      <h2>Toracostomía con Aguja (NT)</h2>
+      <p>Needle thoracostomy — descompresión de primera línea</p>
+    </div>
+  </div>
+
+  <p class="lead">La toracostomía con aguja es la técnica de primera línea para la descompresión del neumotórax a tensión en el paciente no intubado. Rápida, técnicamente sencilla y aplicable por cualquier equipo EMS avanzado. Su principal limitación es la alta tasa de fallo en pacientes obesos.</p>
+
+  <div class="sub-head">Indicaciones y contraindicaciones</div>
+  <div class="cards c2">
+    <div class="card ag">
+      <div class="card-icon">✅</div>
+      <h3>Indicaciones</h3>
+      <p>• Neumotórax a tensión con compromiso hemodinámico<br>
+      • Paciente no intubado con deterioro brusco<br>
+      • Sospecha clínica: MV abolido + hipertimpanismo + shock<br>
+      • PCR traumática (bilateral)</p>
+    </div>
+    <div class="card ar">
+      <div class="card-icon">⚠️</div>
+      <h3>Limitaciones</h3>
+      <p>• Tasa de fallo &gt; 50% en pacientes obesos (pared torácica gruesa)<br>
+      • Catéter puede acodarse o taponarse<br>
+      • Solo descomprime aire — no trata hemotórax<br>
+      • Si falla: escalar a toracostomía abierta (OT)</p>
+    </div>
+  </div>
+
+  <div class="sub-head">Técnica — paso a paso</div>
+  <div class="step-num-card"><div class="step-circle" style="background:var(--blue-mid)">1</div><div class="step-content"><h4>Localización</h4><p><strong>2.º EIC línea medioclavicular (LMC)</strong> — opción clásica. <strong>4.º-5.º EIC línea axilar media (LAM)</strong> — preferida en HEMS (menor grosor de pared, menor riesgo vascular). Siempre en el <strong>borde superior de la costilla inferior</strong>.</p></div></div>
+  <div class="step-num-card"><div class="step-circle" style="background:var(--blue-mid)">2</div><div class="step-content"><h4>Material</h4><p>Angiocatéter <strong>14G, longitud ≥ 8 cm</strong> (≥ 10 cm si paciente obeso o musculoso). Jeringa de 10 ml con SSF para confirmar la entrada en pleura por burbujeo.</p></div></div>
+  <div class="step-num-card"><div class="step-circle" style="background:var(--blue-mid)">3</div><div class="step-content"><h4>Antisepsia y punción</h4><p>Antisepsia rápida con clorhexidina. Insertar el angiocatéter <strong>perpendicular a la pared torácica</strong>. Avanzar hasta notar pérdida de resistencia y salida de aire (o burbujeo en la jeringa).</p></div></div>
+  <div class="step-num-card"><div class="step-circle" style="background:var(--blue-mid)">4</div><div class="step-content"><h4>Retirada de aguja y fijación</h4><p>Retirar la aguja, mantener el catéter de teflón. Fijar con esparadrapo. El catéter puede quedar libre o conectarse a una válvula de Heimlich.</p></div></div>
+  <div class="step-num-card"><div class="step-circle" style="background:var(--blue-mid)">5</div><div class="step-content"><h4>Confirmación del éxito</h4><p>Mejoría hemodinámica (TAS sube, FC baja), SpO2 mejora, reaparición de MV derecho, reducción de la desviación traqueal. Si no mejora en 60 s → OT inmediata.</p></div></div>
+
+  <div class="alert a-amb">
+    <strong>⚠ Fallo silencioso:</strong> el catéter puede acodarse en el tejido subcutáneo sin llegar a la pleura, especialmente en pacientes musculosos u obesos. La ausencia de mejoría clínica tras la NT es indicación inmediata de toracostomía abierta, no de un segundo intento de NT en el mismo sitio.
+  </div>
+</div>
+
+<!-- ══ 5 · TORACOSTOMÍA ABIERTA ══ -->
+<div class="section" id="sec-5">
+  <span class="sec-tag">MÓDULO 3 · TORACOSTOMÍA ABIERTA</span>
+  <div class="block-title">
+    <div class="block-num">3F</div>
+    <div class="block-title-text">
+      <h2>Toracostomía Abierta con Dedo (OT)</h2>
+      <p>Gold standard HEMS — descompresión definitiva en campo</p>
+    </div>
+  </div>
+
+  <p class="lead">La toracostomía abierta con dedo es el estándar de descompresión pleural en los servicios HEMS europeos y australasianos para el paciente intubado. Proporciona una confirmación directa y táctil de la entrada en la cavidad pleural, con una tasa de fallo prácticamente nula.</p>
+
+  <div class="alert a-tel">
+    <strong>🚁 Estándar HEMS:</strong> en el paciente traumatizado intubado bajo ventilación con presión positiva, la toracostomía abierta es el procedimiento de descompresión de primera línea — no la NT. La ventilación con presión positiva impide que la herida actúe como neumotórax abierto, convirtiendo la OT en un procedimiento seguro y definitivo.
+  </div>
+
+  <div class="sub-head">Técnica completa — paso a paso</div>
+  <div class="step-num-card"><div class="step-circle" style="background:var(--teal)">1</div><div class="step-content"><h4>Posición y localización</h4><p>Decúbito supino. Brazo ipsilateral elevado si es posible para mejorar el acceso axilar. Localización: <strong>4.º-5.º EIC línea axilar anterior o media</strong>. Borde superior de la costilla inferior (evitar paquete vasculonervioso intercostal).</p></div></div>
+  <div class="step-num-card"><div class="step-circle" style="background:var(--teal)">2</div><div class="step-content"><h4>Antisepsia y anestesia</h4><p>Desinfección amplia con clorhexidina. Anestesia local con lidocaína 1% si el paciente está consciente y el tiempo lo permite. Guantes estériles.</p></div></div>
+  <div class="step-num-card"><div class="step-circle" style="background:var(--teal)">3</div><div class="step-content"><h4>Incisión</h4><p>Bisturí hoja nº 22: incisión de <strong>1,5-2 cm paralela a la costilla</strong>, a través de piel y tejido subcutáneo, sobre el borde superior de la costilla inferior.</p></div></div>
+  <div class="step-num-card"><div class="step-circle" style="background:var(--teal)">4</div><div class="step-content"><h4>Disección roma</h4><p>Pinza de Kelly o dedo índice: disección roma a través de la musculatura intercostal empujando sobre el borde superior costal hasta notar <strong>pérdida de resistencia y salida brusca de aire o sangre</strong>.</p></div></div>
+  <div class="step-num-card"><div class="step-circle" style="background:var(--teal)">5</div><div class="step-content"><h4>Exploración digital</h4><p>Introducir el <strong>dedo índice</strong>: confirmar entrada en la cavidad pleural, barrer posibles coágulos y <strong>descartar herniación de órganos abdominales</strong> (especialmente en trauma contuso de tórax inferior).</p></div></div>
+  <div class="step-num-card"><div class="step-circle" style="background:var(--teal)">6</div><div class="step-content"><h4>Gestión del drenaje</h4><p><strong>Solo aire:</strong> dejar la toracostomía abierta en el paciente intubado. <strong>Hemotórax:</strong> insertar tubo torácico 28-32 Fr conectado a válvula de Heimlich o sello de agua. Fijar con sutura en jareta y apósito.</p></div></div>
+  <div class="step-num-card"><div class="step-circle" style="background:var(--teal)">7</div><div class="step-content"><h4>Monitorización en traslado</h4><p>Reevaluar MV cada 2-3 minutos. Si desaparece tras OT: <strong>"re-fingering"</strong> — reintroducir el dedo para reaperturar la toracostomía (los tejidos pueden reaponerse durante el traslado).</p></div></div>
+
+  <div class="sub-head">Errores críticos en la OT</div>
+  <table class="tbl">
+    <thead><tr><th>Error</th><th>Consecuencia</th><th>Prevención</th></tr></thead>
+    <tbody>
+      <tr><td>Punción por debajo del borde inferior de la costilla</td><td>Lesión de arteria, vena y nervio intercostal</td><td><span class="tag t-grn">Siempre borde superior de la costilla inferior</span></td></tr>
+      <tr><td>Localización incorrecta (muy inferior)</td><td>Punción hepática o esplénica</td><td><span class="tag t-grn">4.º-5.º EIC, no más inferior</span></td></tr>
+      <tr><td>No explorar con el dedo</td><td>Herniación de víscera no detectada</td><td><span class="tag t-grn">Siempre introducir el dedo antes de insertar tubo</span></td></tr>
+      <tr><td>Retirar el catéter/tubo sin alternativa</td><td>Recidiva inmediata del neumotórax</td><td><span class="tag t-grn">No retirar hasta tener sustituto disponible</span></td></tr>
+      <tr><td>No re-fingering durante traslado</td><td>Reoclusión silenciosa de la toracostomía</td><td><span class="tag t-grn">Reevaluar MV cada 2-3 min durante traslado</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ══ 6 · SELLO TORÁCICO ══ -->
+<div class="section" id="sec-6">
+  <span class="sec-tag">MÓDULO 3 · SELLO TORÁCICO Y VÁLVULA DE HEIMLICH</span>
+  <div class="block-title">
+    <div class="block-num">3G</div>
+    <div class="block-title-text">
+      <h2>Sello Torácico y Válvula de Heimlich</h2>
+      <p>Neumotórax abierto y drenaje continuo durante el traslado</p>
+    </div>
+  </div>
+
+  <p class="lead">El sello torácico y la válvula de Heimlich permiten gestionar de forma continua y segura el neumotórax abierto y el drenaje pleural durante el traslado, sin necesidad de sistemas de aspiración activa.</p>
+
+  <div class="sub-head">Sello torácico — Neumotórax abierto</div>
+  <div class="cards c2">
+    <div class="card ab">
+      <div class="card-icon">🔲</div>
+      <h3>Sello de tres vías (válvula unidireccional adhesiva)</h3>
+      <p>Permite la salida de aire en la espiración pero impide su entrada en la inspiración. De elección en heridas torácicas aspirantes ("efecto ventosa"). Colocar sobre la herida con al menos <strong>5 cm de margen en los cuatro lados</strong>.</p>
+    </div>
+    <div class="card ar">
+      <div class="card-icon">⚠️</div>
+      <h3>Error crítico — No ocluir completamente</h3>
+      <p><strong>Nunca sellar completamente una herida torácica abierta sin válvula de escape.</strong> Una oclusión total convierte una herida aspirante en un neumotórax a tensión iatrogénico. Si no dispones de sello de tres vías, deja un ángulo libre.</p>
+    </div>
+  </div>
+
+  <div class="sub-head">Técnica de colocación del sello de tres vías</div>
+  <div class="step-num-card"><div class="step-circle" style="background:var(--blue-mid)">1</div><div class="step-content"><h4>Preparación de la zona</h4><p>Secar la piel alrededor de la herida. La humedad y la sangre impiden la adhesión. Si es necesario, rasurar o limpiar con gasa seca antes de aplicar el sello.</p></div></div>
+  <div class="step-num-card"><div class="step-circle" style="background:var(--blue-mid)">2</div><div class="step-content"><h4>Colocación</h4><p>Aplicar el sello centrado sobre la herida, asegurando que los cuatro bordes adhesivos estén firmemente pegados a la piel con al menos 5 cm de margen por cada lado.</p></div></div>
+  <div class="step-num-card"><div class="step-circle" style="background:var(--blue-mid)">3</div><div class="step-content"><h4>Comprobación de la válvula</h4><p>La válvula unidireccional permite el escape de aire en la espiración (se escucha o se ve el movimiento). En inspiración, el sello debe permanecer ocluido. Si el paciente empeora tras el sello → sospechar neumotórax a tensión → despegar un ángulo para ventilar.</p></div></div>
+  <div class="step-num-card"><div class="step-circle" style="background:var(--blue-mid)">4</div><div class="step-content"><h4>Monitorización continua</h4><p>SpO2, FR y MV bilateral cada 2-3 minutos. El sello puede saturarse de sangre y perder eficacia. Disponer de un segundo sello preparado para sustitución rápida.</p></div></div>
+
+  <div class="sub-head">Válvula de Heimlich — Drenaje continuo durante traslado</div>
+  <div class="cards c2">
+    <div class="card ag">
+      <div class="card-icon">🔴</div>
+      <h3>¿Qué es la válvula de Heimlich?</h3>
+      <p>Válvula unidireccional de plástico que se conecta al catéter de la NT o a la toracostomía abierta. Permite el drenaje continuo de aire (y líquido en pequeña cantidad) durante el traslado sin necesidad de sistema de aspiración activa. Compacta, ligera y fiable.</p>
+    </div>
+    <div class="card ag">
+      <div class="card-icon">🔗</div>
+      <h3>Conexión y uso</h3>
+      <p>Conectar el extremo proximal al catéter o tubo de drenaje. El extremo distal queda libre o conectado a una bolsa colectora. Verificar que el flujo es unidireccional antes de fijar. Durante el traslado, observar el movimiento de la válvula con cada ventilación como signo de permeabilidad.</p>
+    </div>
+  </div>
+
+  <div class="alert a-grn">
+    <strong>📋 Documentación obligatoria:</strong> en todo drenaje pleural prehospitalario registrar: localización exacta (EIC + línea de referencia + lado), técnica utilizada (NT / OT + sello / válvula), hora del procedimiento, respuesta clínica (SpO2, TAS, FC antes y después). Incluir en el ATMIST al hospital receptor.
+  </div>
+</div>
+
+<!-- ══ 7 · PCR TRAUMÁTICA ══ -->
+<div class="section" id="sec-7">
+  <span class="sec-tag">MÓDULO 3 · PCR TRAUMÁTICA</span>
+  <div class="block-title">
+    <div class="block-num">3H</div>
+    <div class="block-title-text">
+      <h2>PCR Traumática — Indicación de Toracostomía Bilateral</h2>
+      <p>Mención específica del drenaje pleural en la parada cardiaca traumática</p>
+    </div>
+  </div>
+
+  <p class="lead">La parada cardiaca traumática (PCR-T) es una situación en la que el drenaje pleural tiene una indicación específica, urgente y bilateral. Su mención en este módulo se centra exclusivamente en el papel de la toracostomía como parte del tratamiento de la PCR-T — el algoritmo completo se desarrolla en el Módulo 7.</p>
+
+  <div class="alert a-red">
+    <strong>🚨 Indicación clave:</strong> en toda PCR traumática, la <strong>toracostomía bilateral es obligatoria e inmediata</strong>, independientemente de si hay signos clínicos de neumotórax a tensión. El neumotórax a tensión es una de las causas reversibles más frecuentes de PCR-T y no hay tiempo para exploración clínica detallada.
+  </div>
+
+  <div class="sub-head">¿Por qué bilateral en la PCR-T?</div>
+  <ul class="kp">
+    <li><div class="kp-dot" style="background:var(--red)">1</div><div><strong>No hay tiempo para exploración:</strong> en la PCR, la prioridad es tratar las causas reversibles de forma simultánea. La exploración clínica que permite lateralizar el neumotórax (MV, percusión) no es fiable bajo compresiones y no debe retrasar el procedimiento.</div></li>
+    <li><div class="kp-dot" style="background:var(--red)">2</div><div><strong>El neumotórax puede ser bilateral:</strong> en trauma de alta energía (vuelco, blast, caída), el neumotórax bilateral es más frecuente de lo que se diagnostica clínicamente en el campo.</div></li>
+    <li><div class="kp-dot" style="background:var(--red)">3</div><div><strong>La NT puede fallar:</strong> si el primer lado se trata con NT y el catéter se acodea, se pierde tiempo crítico. La OT bilateral garantiza la descompresión aunque el catéter falle.</div></li>
+    <li><div class="kp-dot" style="background:var(--red)">4</div><div><strong>Sin coste clínico:</strong> realizar una toracostomía en un hemitórax sin neumotórax en un paciente en PCR no añade morbimortalidad significativa — el beneficio potencial supera con creces el riesgo del procedimiento.</div></li>
+  </ul>
+
+  <div class="sub-head">Toracostomía en PCR-T — Puntos clave del procedimiento</div>
+  <div class="cards c3">
+    <div class="card ar"><div class="card-icon">🔄</div><h3>Simultánea a las compresiones</h3><p>La toracostomía se realiza mientras otro miembro del equipo continúa las compresiones. No se interrumpe la RCP para realizar el procedimiento.</p></div>
+    <div class="card ar"><div class="card-icon">✂️</div><h3>OT preferida en PCR-T</h3><p>En la PCR-T se prefiere la OT sobre la NT porque la confirmación táctil es inmediata y la tasa de fallo es prácticamente nula. El paciente ya está intubado o en proceso.</p></div>
+    <div class="card ar"><div class="card-icon">📍</div><h3>Localización bilateral</h3><p>4.º-5.º EIC línea axilar media bilateral. Borde superior de la costilla inferior en ambos lados. Documentar hora de cada procedimiento.</p></div>
+  </div>
+
+  <div class="alert a-blu">
+    <strong>📖 Para el algoritmo completo de PCR traumática</strong> — causas reversibles, secuencia de actuación, criterios de inicio y retirada de RCP, y cuándo no iniciar — consulta el <strong>Módulo 7: Triage, traslado y comunicación</strong>, donde se desarrolla el protocolo ERC 2021 de forma completa.
+  </div>
+</div>
+
+<!-- ══ 8 · AUTOEVALUACIÓN ══ -->
+<div class="section" id="sec-8">
+  <span class="sec-tag">MÓDULO 3 · AUTOEVALUACIÓN</span>
+  <div class="block-title">
+    <div class="block-num">✓</div>
+    <div class="block-title-text">
+      <h2>Autoevaluación</h2>
+      <p>10 preguntas sobre vía aérea difícil, drenaje pleural y PCR traumática</p>
+    </div>
+  </div>
+  <p class="lead">Responde antes de ver la solución. No cuenta para la nota del curso.</p>
+  <div id="quiz-container"></div>
+  <div class="quiz-score" id="quiz-score">
+    <div class="sv" id="score-val">0/10</div>
+    <p id="score-msg" style="font-size:13px;color:var(--gray3);margin-top:6px"></p>
+    <button class="btn-quiz sec" onclick="resetQuiz()" style="margin-top:1rem">Reintentar</button>
+  </div>
+</div>
+
+</main>
+
+<div class="doc-footer">
+  <span>RCP302 Formación en Emergencias · EPHTC – Essentials of Prehospital Trauma Care · Módulo 3 · Vía Aérea y Drenaje Pleural · Edición mayo–junio 2026</span>
+  <span>IPMI Official Course · Colegio Oficial de Médicos de Las Palmas</span>
+</div>
+
+<script>
+const sections = document.querySelectorAll('.section');
+const navBtns  = document.querySelectorAll('.nb');
+function show(i) {
+  sections.forEach((s,j) => s.classList.toggle('active', j===i));
+  navBtns.forEach((b,j)  => b.classList.toggle('active',  j===i));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+const QUESTIONS = [
+  { text:"¿Cuál es la principal ventaja del iGel frente a otros dispositivos supraglóticos?",
+    opts:["Protege completamente de la aspiración","No requiere inflado de manguito — inserción más rápida y sencilla","Permite visualizar directamente la glotis","Puede usarse como vía para la intubación en todos los casos"],
+    correct:1, feedback:"El iGel no tiene manguito hinchable — asienta por su forma anatómica en la hipofaringe. Esto simplifica y acelera la inserción, especialmente en situaciones de urgencia como la PCR traumática."},
+  { text:"En la secuencia ISR, ¿cuál es la dosis de ketamina para inducción en el paciente traumatizado?",
+    opts:["0,3 mg/kg IV","1-2 mg/kg IV","5 mg/kg IV","3 mg/kg IM"],
+    correct:1, feedback:"Ketamina 1-2 mg/kg IV es el hipnótico de elección en trauma por su efecto simpaticomimético que mantiene la presión arterial. A diferencia del propofol o el etomidato, la ketamina puede incluso elevar la TAS, lo que la hace especialmente útil en el paciente hipotenso."},
+  { text:"¿Cuál es el estándar de oro para confirmar la correcta colocación del tubo endotraqueal en el entorno prehospitalario?",
+    opts:["Auscultación bilateral simétrica","Condensación en el tubo durante la ventilación","Capnografía continua (onda de ETCO2)","Distancia marcada en el tubo a nivel de los dientes"],
+    correct:2, feedback:"La capnografía continua es el estándar de oro. La presencia de una onda de ETCO2 regular confirma la ventilación alveolar y por tanto la posición traqueal del tubo. La auscultación y la condensación son complementarias pero no suficientes como confirmación única."},
+  { text:"En la toracostomía con aguja (NT), ¿cuál es la localización preferida en entornos HEMS y por qué?",
+    opts:["2.º EIC línea medioclavicular — acceso más directo","4.º-5.º EIC línea axilar media — menor grosor de pared torácica","3.º EIC línea medioclavicular — mayor espacio intercostal","5.º EIC línea axilar posterior — alejado del corazón"],
+    correct:1, feedback:"La LAM en el 4.º-5.º EIC tiene menor grosor de pared torácica que la LMC en el 2.º EIC, especialmente en pacientes musculosos u obesos. Esto reduce significativamente la tasa de fallo por catéter que no llega a la pleura. Es el sitio preferido en los protocolos HEMS actuales."},
+  { text:"¿Cuál es la principal diferencia entre la toracostomía abierta (OT) y la NT en el paciente intubado bajo ventilación con presión positiva?",
+    opts:["La OT es más rápida de realizar","La OT no puede usarse en pacientes intubados","La OT es el estándar en paciente intubado porque la presión positiva impide que actúe como neumotórax abierto","La NT tiene menor tasa de complicaciones en pacientes intubados"],
+    correct:2, feedback:"En el paciente intubado, la ventilación con presión positiva impide que la apertura torácica de la OT actúe como neumotórax abierto. Por eso la OT es el estándar en pacientes intubados, con confirmación directa y táctil de la entrada en la pleura y tasa de fallo prácticamente nula."},
+  { text:"Durante el traslado, el paciente intubado al que realizaste una OT empieza a desaturar y el MV derecho desaparece de nuevo. ¿Cuál es la primera maniobra?",
+    opts:["Realizar una nueva NT en el 2.º EIC","Reintroducir el dedo en la toracostomía (re-fingering) para reaperturar el trayecto","Aumentar la FiO2 al 100% y esperar","Colocar un tubo torácico urgente"],
+    correct:1, feedback:"El 're-fingering' es la maniobra de primera línea cuando la OT se reocluye durante el traslado. Los tejidos pueden reaponerse cerrando el trayecto. Reintroducir el dedo índice reabre la comunicación con la pleura de forma inmediata y sin necesidad de material adicional."},
+  { text:"¿Cuántos lados debe incluir la toracostomía en una PCR traumática según el algoritmo ERC 2021?",
+    opts:["Solo el lado donde hay signos clínicos de neumotórax","Bilateral — ambos hemitórax de forma inmediata y simultánea","Solo si el ritmo es FV o TVSP","Solo en trauma penetrante, no en trauma contuso"],
+    correct:1, feedback:"En la PCR traumática, la toracostomía es BILATERAL e INMEDIATA. No se espera a tener signos clínicos de neumotórax a tensión — en la PCR no hay tiempo para exploración detallada y el neumotórax bilateral es una causa tratable frecuente. Bilateral sin excepciones."},
+  { text:"¿En cuál de las siguientes situaciones está CONTRAINDICADO iniciar la RCP en una PCR traumática?",
+    opts:["Trauma contuso de alta energía con asistolia","Paciente con rigidez cadavérica establecida","Trauma penetrante de tórax con PCR reciente","Hipotermia severa con FV refractaria"],
+    correct:1, feedback:"La rigidez cadavérica es un signo inequívoco de muerte irreversible — la RCP no está indicada. El trauma penetrante reciente, la hipotermia y algunos casos de asistolia sí son indicación de RCP porque pueden tener una causa tratable."},
+  { text:"Un paciente de 110 kg con trauma torácico necesita una NT. ¿Qué longitud mínima debe tener el angiocatéter?",
+    opts:["5 cm — es la longitud estándar","8 cm — longitud habitual","10 cm o más — pared torácica más gruesa en paciente obeso","La longitud no importa si la técnica es correcta"],
+    correct:2, feedback:"En pacientes obesos o musculosos, la pared torácica puede tener un grosor mayor de 8 cm. Un catéter de longitud estándar (8 cm) puede no alcanzar la cavidad pleural, resultando en un fallo silencioso. ≥10 cm es la recomendación para pacientes con IMC elevado o gran masa muscular."},
+  { text:"¿Cuál es el criterio de drenaje en el tubo torácico prehospitalario que indica hemotórax masivo con indicación quirúrgica urgente?",
+    opts:["Más de 500 ml inmediatos al colocar el tubo","Más de 1500 ml inmediatos o más de 200 ml/h de drenaje continuado","Drenaje de sangre oscura (venosa)","Cualquier drenaje hemático en campo es indicación quirúrgica"],
+    correct:1, feedback:"La definición de hemotórax masivo es ≥1500 ml drenados inmediatamente o ≥200 ml/h de forma continuada. Estos criterios indican una hemorragia activa que no puede controlarse sin cirugía. Se debe comunicar al hospital receptor en el ATMIST para activar el quirófano antes de la llegada."},
+];
+
+let answers = new Array(QUESTIONS.length).fill(null);
+let score = 0;
+
+function buildQuiz() {
+  const c = document.getElementById('quiz-container');
+  c.innerHTML = '';
+  QUESTIONS.forEach((q, qi) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+    card.id = 'q-' + qi;
+    card.innerHTML = `<div class="quiz-q">Pregunta ${qi+1} / ${QUESTIONS.length} — ${q.text}</div>
+      <div class="quiz-opts">${q.opts.map((o,oi)=>`<button class="quiz-opt" onclick="answer(${qi},${oi})">${String.fromCharCode(65+oi)}. ${o}</button>`).join('')}</div>
+      <div class="quiz-fb" id="fb-${qi}"></div>`;
+    c.appendChild(card);
+  });
+}
+
+function answer(qi, oi) {
+  if (answers[qi] !== null) return;
+  answers[qi] = oi;
+  const q = QUESTIONS[qi];
+  const card = document.getElementById('q-' + qi);
+  card.querySelectorAll('.quiz-opt').forEach((btn, i) => {
+    btn.classList.add('disabled');
+    if (i === q.correct) btn.classList.add('correct');
+    else if (i === oi) btn.classList.add('wrong');
+  });
+  const ok = oi === q.correct;
+  if (ok) score++;
+  const fb = document.getElementById('fb-' + qi);
+  fb.innerHTML = `<strong>${ok ? '✓ Correcto' : '✗ Incorrecto'}.</strong> ${q.feedback}`;
+  fb.style.cssText = `background:${ok?'var(--green-lt)':'var(--red-lt)'};color:${ok?'var(--green)':'var(--red)'};padding:.7rem 1rem;border-radius:6px;font-size:12.5px;line-height:1.6`;
+  fb.classList.add('show');
+  if (answers.filter(a => a !== null).length === QUESTIONS.length) {
+    const sc = document.getElementById('quiz-score');
+    sc.style.display = 'block';
+    document.getElementById('score-val').textContent = score + '/10';
+    const pct = score * 10;
+    document.getElementById('score-msg').textContent = pct >= 80
+      ? 'Excelente — Preparado/a para la estación de vía aérea y drenaje pleural.'
+      : pct >= 60 ? 'Bien — Repasa los apartados de las preguntas incorrectas.'
+      : 'Necesitas refuerzo — Revisa el módulo completo antes de la simulación.';
+    setTimeout(() => sc.scrollIntoView({behavior:'smooth'}), 300);
+  }
+}
+
+function resetQuiz() {
+  answers = new Array(QUESTIONS.length).fill(null);
+  score = 0;
+  buildQuiz();
+  document.getElementById('quiz-score').style.display = 'none';
+}
+
+buildQuiz();
+</script>
+</body>
+</html>
